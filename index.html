@@ -1,26 +1,112 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Military Career Navigator</title>
-<link rel="stylesheet" href="assets/site.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A student-built career navigation prototype helping veterans and transitioning service members explore civilian career pathways." />
+  <title>AI Military Career Navigator | From Service to Opportunity</title>
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
-<header class="site-header"><div class="container nav-row">
-<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" width="48" height="48" alt=""><span><strong>AI Military<br>Career Navigator</strong><small>From service to opportunity</small></span></a>
-<nav class="nav-links"><a href="career-recommendations.html">Career Recommendations</a><a href="gap-analysis.html">Skill &amp; Qualification Gap Analysis</a></nav>
-</div></header>
-<main class="page-main"><div class="container">
-<div class="page-heading"><span class="eyebrow">STUDENT PRACTICUM PROJECT · INSS 780-557 · GROUP 1</span>
-<h1>AI Military Career Navigator</h1>
-<p>From service to opportunity. Explore civilian career recommendations and compare skills and qualifications.</p></div>
-<div class="form-card">
-<h2>Project Pages</h2>
-<p><a class="btn btn-primary" href="career-recommendations.html">Open Career Recommendations →</a></p>
-<p><a class="btn btn-outline" href="gap-analysis.html">Open Skill &amp; Qualification Gap Analysis →</a></p>
-</div>
-<p class="fine">Student prototype. Use fictional test profiles only. Career matches and gap information are illustrative and are not verified career advice.</p>
-</div></main>
-<footer class="footer"><div class="container footer-inner"><strong>AI Military Career Navigator</strong><span class="footer-flag">INSS 780-557 · Group 1</span></div></footer>
-</body></html>
+  <div class="top-strip">
+    <div class="container"><span>STUDENT PRACTICUM PROJECT · INSS 780-557</span><span>AI Military Career Navigator · Career &amp; Education Guidance</span></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html" aria-label="AI Military Career Navigator homepage">
+        <img class="brand-logo" src="assets/logo.svg" width="48" height="48" alt="">
+        <span><strong>AI Military<br>Career Navigator</strong><small>From service to opportunity</small></span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#explore">Explore</a>
+        <div class="nav-actions">
+          <a class="btn btn-outline" href="login.html">Log In</a>
+          <a class="btn btn-primary" href="signup.html">Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="explore">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow">A new chapter starts here</span>
+          <h1>Your military experience can open <span class="accent">new doors.</span></h1>
+          <p>Explore how your military skills connect to civilian careers. Our planned AI-supported navigator will help you understand possible career paths, qualifications, and education options in one place.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="signup.html">Get Started &nbsp; →</a>
+            <a class="btn btn-outline" href="#how-it-works">See How It Works</a>
+            <a class="btn btn-outline" id="tryDemoHero" href="military-profile.html?example=logistics">Try Demo Profile</a>
+          </div>
+          <div class="hero-points"><span>Explore transferable skills</span><span>Compare career options</span><span>Plan your next steps</span></div>
+        </div>
+        <aside class="preview" aria-label="Interactive sample career preview">
+          <label for="occupation">Choose an example military background</label>
+          <select id="occupation">
+            <option value="logistics">Logistics / Supply Operations</option>
+            <option value="it">Information Technology / Systems</option>
+            <option value="maintenance">Equipment Maintenance / Technical Service</option>
+          </select>
+          <p class="preview-caption">See how existing experience could connect to civilian job areas.</p>
+          <div class="preview-panel" aria-live="polite">
+            <strong>Possible transferable skills</strong>
+            <div class="skills-tags" id="skillsTags"></div>
+            <strong>Example career areas</strong>
+            <div id="careerRows"></div>
+          </div>
+          <a class="btn btn-primary" id="trySample" href="military-profile.html?example=logistics" style="width:100%;margin-top:15px">Try this example in the profile form →</a>
+          <p class="preview-foot">Illustrative examples only. This Home page does not run an AI model or provide personal recommendations.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">What the navigator will offer</div>
+          <h2>Career guidance built around your experience</h2>
+          <p>Military experience includes valuable skills. Our Career Navigator aims to make those skills easier to understand in the civilian job market.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">◎</div><h3>Translate military skills</h3><p>Connect military duties and responsibilities with skills commonly used in civilian workplaces.</p></article>
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">⌁</div><h3>Explore career matches</h3><p>Review up to three potential civilian careers and understand why they may fit your background.</p></article>
+          <article class="feature-card"><div class="feature-icon" aria-hidden="true">↗</div><h3>Find your next steps</h3><p>Learn about possible skill gaps, education, certifications, and training paths to explore.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-muted">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">How it works</div><h2>Four steps toward a civilian career pathway</h2><p>The prototype will guide users through the process.</p></div>
+        <div class="steps">
+          <div class="step"><div class="step-number">01</div><h3>Tell us your background</h3><p>Enter your military branch, occupation, years of service, and relevant responsibilities.</p></div>
+          <div class="step"><div class="step-number">02</div><h3>Understand your skills</h3><p>Review transferable skills translated into civilian-friendly language.</p></div>
+          <div class="step"><div class="step-number">03</div><h3>Explore career options</h3><p>Compare suggested civilian jobs and possible qualification gaps.</p></div>
+          <div class="step"><div class="step-number">04</div><h3>Plan your next move</h3><p>See possible education, training, and certification options for your chosen pathway.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-layout">
+        <div><h2>Ready to explore what comes next?</h2><p>Start with your military background and build a clearer picture of your career possibilities.</p></div>
+        <a class="btn btn-white" href="signup.html">Create an Account &nbsp; →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>AI Military<br>Career Navigator</strong><small>Academic prototype for veterans and transitioning service members. Recommendations are intended as guidance only and do not guarantee employment or replace professional career counseling.</small></div>
+      <span class="footer-flag">INSS 780-557 · Group 1</span>
+    </div>
+  </footer>
+
+  <script src="assets/home.js" defer></script>
+</body>
+</html>
